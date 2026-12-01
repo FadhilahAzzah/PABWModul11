@@ -4,9 +4,7 @@ export async function apiRequest(path, options = {}) {
     const token = localStorage.getItem("access_token");
     const isFormData = options.body instanceof FormData;
     const headers = {
-        // Accept wajib agar Laravel selalu membalas dalam format JSON
         Accept: "application/json",
-        // FormData (upload file) tidak boleh diberi Content-Type manual
         ...(isFormData ? {} : { "Content-Type": "application/json" }),
         ...options.headers,
     };

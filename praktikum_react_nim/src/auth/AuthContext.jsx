@@ -33,7 +33,7 @@ export function AuthProvider({ children }) {
                 if (err.status === 401) clearSession();
             });
     }, [token]);
-    // Sesi dihapus otomatis apabila backend membalas 401 Unauthenticated
+
     useEffect(() => {
         window.addEventListener("auth:expired", clearSession);
         return () => window.removeEventListener("auth:expired", clearSession);
